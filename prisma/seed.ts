@@ -303,18 +303,18 @@ Vyhrává tým s nejvyšším skóre po odehrání všech kol (standardně 10 ko
   console.log(`✅ Vytvořeno ${createdCount} otázek`);
 
   // ============================================
-  // 3. VYTVOŘENÍ HRY: Activity
+  // 3. VYTVOŘENÍ HRY: Pantomima
   // ============================================
-  console.log('📦 Vytvářím hru: Activity...');
+  console.log('📦 Vytvářím hru: Pantomima...');
 
-  const activityGame = await prisma.game.upsert({
-    where: { slug: 'activity' },
+  const pantomimaGame = await prisma.game.upsert({
+    where: { slug: 'pantomima' },
     update: {},
     create: {
-      name: 'Activity',
-      slug: 'activity',
+      name: 'Pantomima',
+      slug: 'pantomima',
       description: 'Klasická hra, kde týmy soutěží ve vysvětlování, kreslení a pantomimě.',
-      rules: `# Pravidla hry: Activity
+      rules: `# Pravidla hry: Pantomima
 
 ## Příprava
 - Rozdělte se do týmů (2-4 týmy)
@@ -345,19 +345,19 @@ Vyhrává tým s nejvíce body po odehrání všech kol.
       maxPlayers: 20,
       difficulty: Difficulty.EASY,
       estimatedTime: 30,
-      imageUrl: '/images/games/activity.jpg',
+      imageUrl: '/images/games/pantomima.jpg',
       isActive: true,
     },
   });
 
-  console.log(`✅ Hra vytvořena: ${activityGame.name} (ID: ${activityGame.id})`);
+  console.log(`✅ Hra vytvořena: ${pantomimaGame.name} (ID: ${pantomimaGame.id})`);
 
   // ============================================
-  // 4. SEED SLOVA PRO ACTIVITY
+  // 4. SEED SLOVA PRO PANTOMIMU
   // ============================================
-  console.log('📝 Přidávám slova pro Activity...');
+  console.log('📝 Přidávám slova pro Pantomimu...');
 
-  const activityWords = [
+  const pantomimaWords = [
     { word: 'Hokejista Wayne Gretzky', category: 'osobnost' },
     { word: 'Pračka', category: 'věc' },
     { word: 'Lyžování', category: 'činnost' },
@@ -378,14 +378,154 @@ Vyhrává tým s nejvíce body po odehrání všech kol.
     { word: 'Běhání', category: 'činnost' },
     { word: 'Londýn', category: 'místo' },
     { word: 'Učitel', category: 'povolání' },
+
+    // ZVÍŘATA
+    { word: 'Moucha', category: 'zvířata' },
+    { word: 'Komár', category: 'zvířata' },
+    { word: 'Lenochod', category: 'zvířata' },
+    { word: 'Pštros', category: 'zvířata' },
+    { word: 'Kachna', category: 'zvířata' },
+    { word: 'Vrabec', category: 'zvířata' },
+    { word: 'Chameleon', category: 'zvířata' },
+    { word: 'Žížala', category: 'zvířata' },
+    { word: 'Gorila', category: 'zvířata' },
+    { word: 'Nosorožec', category: 'zvířata' },
+    { word: 'Housenka', category: 'zvířata' },
+    { word: 'Motýl', category: 'zvířata' },
+    { word: 'Kobra', category: 'zvířata' },
+    { word: 'Sova', category: 'zvířata' },
+    { word: 'Chobotnice', category: 'zvířata' },
+    { word: 'Jelen', category: 'zvířata' },
+    { word: 'Žirafa', category: 'zvířata' },
+    { word: 'Medvěd', category: 'zvířata' },
+    { word: 'Krokodýl', category: 'zvířata' },
+    { word: 'Slepice', category: 'zvířata' },
+    { word: 'Veverka', category: 'zvířata' },
+    { word: 'Kapr', category: 'zvířata' },
+    { word: 'Mýval', category: 'zvířata' },
+    { word: 'Králík', category: 'zvířata' },
+    { word: 'Lachtan', category: 'zvířata' },
+    { word: 'Tučňák', category: 'zvířata' },
+    { word: 'Prase', category: 'zvířata' },
+
+    // OBECNĚ
+    { word: 'Vášnivý čtenář', category: 'obecně' },
+    { word: 'Stávka v sedě', category: 'obecně' },
+    { word: 'Vzteklý pes', category: 'obecně' },
+    { word: 'Průvan', category: 'obecně' },
+    { word: 'Ztráta paměti', category: 'obecně' },
+    { word: 'Národní mužstvo', category: 'obecně' },
+    { word: 'Zákaz vycházení', category: 'obecně' },
+    { word: 'Atmosféra', category: 'obecně' },
+    { word: 'Mraveniště', category: 'obecně' },
+    { word: 'Socha svobody', category: 'obecně' },
+    { word: 'Porodní bába', category: 'obecně' },
+    { word: 'Jeskyně', category: 'obecně' },
+    { word: 'Popelka', category: 'obecně' },
+    { word: 'Šípková růženka', category: 'obecně' },
+    { word: 'Kocour v botách', category: 'obecně' },
+    { word: 'Zvýrazňovač', category: 'obecně' },
+    { word: 'Poznámkový blok', category: 'obecně' },
+    { word: 'Bezdrátová myš', category: 'obecně' },
+    { word: 'Náledí', category: 'obecně' },
+    { word: 'Pokojová květina', category: 'obecně' },
+    { word: 'Doba kamenná', category: 'obecně' },
+    { word: 'Pozemní hokej', category: 'obecně' },
+    { word: 'Pokutový kop', category: 'obecně' },
+    { word: 'Převozník', category: 'obecně' },
+    { word: 'Zábava', category: 'obecně' },
+    { word: 'Psací stůl', category: 'obecně' },
+    { word: 'Slovník', category: 'obecně' },
+    { word: 'Mše', category: 'obecně' },
+    { word: 'Ventilátor', category: 'obecně' },
+    { word: 'Hroznové víno', category: 'obecně' },
+    { word: 'Dechovka', category: 'obecně' },
+    { word: 'Pouštění draka', category: 'obecně' },
+    { word: 'Polykat andělíčky', category: 'obecně' },
+    { word: 'Totem', category: 'obecně' },
+    { word: 'Těsnopis', category: 'obecně' },
+    { word: 'Hospodářská krize', category: 'obecně' },
+    { word: 'Manželská krize', category: 'obecně' },
+    { word: 'Protéza', category: 'obecně' },
+    { word: 'Kuří oko', category: 'obecně' },
+    { word: 'Antivirový program', category: 'obecně' },
+    { word: 'Ruční granát', category: 'obecně' },
+    { word: 'Barevná tiskárna', category: 'obecně' },
+    { word: 'Laserový meč', category: 'obecně' },
+    { word: 'Hrdina', category: 'obecně' },
+    { word: 'Masopust', category: 'obecně' },
+    { word: 'Vlčí hlad', category: 'obecně' },
+    { word: 'Krokodýlí slzy', category: 'obecně' },
+    { word: 'Kočičí zlato', category: 'obecně' },
+    { word: 'Labutí jezero', category: 'obecně' },
+    { word: 'Oáza', category: 'obecně' },
+    { word: 'Domorodec', category: 'obecně' },
+    { word: 'Lovec lebek', category: 'obecně' },
+    { word: 'Smrt hladem', category: 'obecně' },
+    { word: 'Dlouhé vedení', category: 'obecně' },
+    { word: 'Městská hromadná doprava', category: 'obecně' },
+    { word: 'Módní salón', category: 'obecně' },
+    { word: 'Symfonický orchestr', category: 'obecně' },
+    { word: 'Uzávěrka', category: 'obecně' },
+    { word: 'Teleskop', category: 'obecně' },
+    { word: 'Periskop', category: 'obecně' },
+    { word: 'Stetoskop', category: 'obecně' },
+    { word: 'Rentgen', category: 'obecně' },
+    { word: 'Vrtání zubů', category: 'obecně' },
+    { word: 'Pohřební průvod', category: 'obecně' },
+    { word: 'Černý trh', category: 'obecně' },
+    { word: 'Magie', category: 'obecně' },
+    { word: 'Dostihy', category: 'obecně' },
+    { word: 'Nabíječka baterií', category: 'obecně' },
+    { word: 'Radnice', category: 'obecně' },
+    { word: 'Přestávka', category: 'obecně' },
+    { word: 'Výbuch sopky', category: 'obecně' },
+    { word: 'Vlna tsunami', category: 'obecně' },
+    { word: 'Roubování', category: 'obecně' },
+    { word: 'Mačeta', category: 'obecně' },
+    { word: 'Kokosový ořech', category: 'obecně' },
+    { word: 'Grilované kuře', category: 'obecně' },
+    { word: 'Piják', category: 'obecně' },
+    { word: 'Pijan', category: 'obecně' },
+    { word: 'Ladič pian', category: 'obecně' },
+    { word: 'Tajná služba', category: 'obecně' },
+    { word: 'Slepý houslista', category: 'obecně' },
+    { word: 'Přechod pro chodce', category: 'obecně' },
+    { word: 'Sedačková lanovka', category: 'obecně' },
+    { word: 'Slepecké písmo', category: 'obecně' },
+    { word: 'Slepecká hůl', category: 'obecně' },
+    { word: 'Naslouchátko', category: 'obecně' },
+    { word: 'Akademie věd', category: 'obecně' },
+    { word: 'Cenzura', category: 'obecně' },
+    { word: 'Bylinný čaj', category: 'obecně' },
+    { word: 'Turecká káva', category: 'obecně' },
+    { word: 'Kocovina', category: 'obecně' },
+    { word: 'Konec roku', category: 'obecně' },
+    { word: 'Jez', category: 'obecně' },
+    { word: 'Putovní tábor', category: 'obecně' },
+    { word: 'Vegetarián', category: 'obecně' },
+    { word: 'Vápno', category: 'obecně' },
+    { word: 'Maratónský běh', category: 'obecně' },
+    { word: 'Olympijské hry', category: 'obecně' },
+    { word: 'Bojové umění', category: 'obecně' },
+    { word: 'Márnice', category: 'obecně' },
+    { word: 'Zákop', category: 'obecně' },
+    { word: 'Tekuté lepidlo', category: 'obecně' },
+    { word: 'Míchání barev', category: 'obecně' },
+    { word: 'Skleník', category: 'obecně' },
+    { word: 'Elektrický obvod', category: 'obecně' },
+    { word: 'Nobelova cena', category: 'obecně' },
+    { word: 'Sardinka', category: 'obecně' },
+    { word: 'Paralympiáda', category: 'obecně' },
+    { word: 'Mrtvé moře', category: 'obecně' },
   ];
 
-  let activityCount = 0;
-  for (const item of activityWords) {
+  let pantomimaCount = 0;
+  for (const item of pantomimaWords) {
     await prisma.gameContent.create({
       data: {
-        gameId: activityGame.id,
-        type: ContentType.ACTIVITY,
+        gameId: pantomimaGame.id,
+        type: ContentType.PANTOMIMA,
         category: item.category,
         difficulty: Difficulty.MEDIUM,
         content: {
@@ -397,10 +537,10 @@ Vyhrává tým s nejvíce body po odehrání všech kol.
         status: 'APPROVED',
       },
     });
-    activityCount++;
+    pantomimaCount++;
   }
 
-  console.log(`✅ Vytvořeno ${activityCount} slov pro Activity`);
+  console.log(`✅ Vytvořeno ${pantomimaCount} slov pro Pantomimu`);
 
   // ============================================
   // SOUHRN
@@ -408,9 +548,9 @@ Vyhrává tým s nejvíce body po odehrání všech kol.
   console.log('\n✨ Seedování dokončeno!');
   console.log('==========================================');
   console.log(`📊 Vytvořené hry: 2`);
-  console.log(`📝 Celkem herního obsahu: ${createdCount + activityCount}`);
+  console.log(`📝 Celkem herního obsahu: ${createdCount + pantomimaCount}`);
   console.log(`   - Otázky (Máme rádi Česko): ${createdCount}`);
-  console.log(`   - Slova (Activity): ${activityCount}`);
+  console.log(`   - Slova (Pantomima): ${pantomimaCount}`);
   console.log('==========================================\n');
 }
 
