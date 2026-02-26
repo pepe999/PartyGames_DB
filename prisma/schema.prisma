@@ -133,6 +133,7 @@ model RoomPlayer {
   room GameRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
   user User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 
+  @@unique([roomId, userId], name: "roomId_userId_unique")
   @@index([roomId])
   @@map("room_players")
 }
